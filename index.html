@@ -1,114 +1,515 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Profil Biodata Wahyu Sabi</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Biodata Saya</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #20243a;
+      background: #f3f5fb;
+      line-height: 1.6;
+    }
+    .container {
+      width: min(1100px, 92%);
+      margin: 30px auto;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(28, 39, 85, .10);
+    }
+
+    /* SECTION 1: MENU */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 5%;
+      background: #fff;
+      border-bottom: 1px solid #e8eaf2;
+    }
+    .brand {
+      font-size: 21px;
+      font-weight: 800;
+      color: #3346c8;
+      letter-spacing: .5px;
+    }
+    nav table { border-collapse: collapse; }
+    nav td { padding-left: 24px; }
+    nav a {
+      text-decoration: none;
+      color: #34384d;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.25s ease;
+    }
+    nav a:hover { color: #4355d5; }
+
+    /* SECTION 2: HEADER DENGAN BACKGROUND GRADASI & EFEK 3D */
+    #header {
+      padding: 55px 5%;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8faff 55%, #e4ebff 100%);
+      border-bottom: 1px solid #e2e7f7;
+    }
+    .hero-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .hero-table td {
+      width: 50%;
+      vertical-align: middle;
+      perspective: 1000px;
+    }
+    .hero-copy { padding-right: 35px; }
+    .eyebrow {
+      color: #4355d5;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 12px;
+    }
+    h1 {
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.15;
+      margin: 10px 0 16px;
+      color: #20284f;
+    }
+    .hero-copy p { color: #58607a; margin-bottom: 24px; }
+    .button {
+      display: inline-block;
+      padding: 12px 22px;
+      background: #4355d5;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(67, 85, 213, 0.25);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s ease,
+                  background-color 0.3s ease;
+    }
+    .button:hover {
+      background: #3344c2;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 24px rgba(67, 85, 213, 0.38);
+    }
+
+    /* PEMBUNGKUS FOTO & OBJEK 3D MELAYANG */
+    .hero-visual {
+      position: relative;
+      width: 312px;
+      max-width: 100%;
+      margin: 0 auto;
+      perspective: 1000px;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 416px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 4px solid #ffffff;
+      background: #e4e7f1;
+      display: block;
+      box-shadow: 0 12px 28px rgba(32, 40, 79, 0.14);
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.4s ease;
+    }
+    .hero-image:hover {
+      transform: rotateY(-7deg) rotateX(5deg) translateY(-8px) scale(1.03);
+      box-shadow: 14px 22px 38px rgba(51, 70, 200, 0.28);
+    }
+
+    /* LENCANA LOGO 3D BERGERAK (HTML, CSS, JS, PYTHON) */
+    .tech-badge {
+      position: absolute;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      background: #ffffff;
+      border: 1px solid #e2e8f8;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #20284f;
+      cursor: default;
+      user-select: none;
+      /* Efek timbul 3D dengan tumpukan shadow */
+      box-shadow: 0 4px 0 #d5def5, 0 12px 24px rgba(32, 40, 79, 0.16);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .tech-badge:hover {
+      animation-play-state: paused;
+      transform: scale(1.12) translateY(-4px) !important;
+      box-shadow: 0 6px 0 #c2cef2, 0 16px 30px rgba(67, 85, 213, 0.28);
+    }
+    .tech-badge svg {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Posisi & Animasi Masing-Masing Logo */
+    .badge-html {
+      top: 22px;
+      left: -28px;
+      animation: float3D-a 3.6s ease-in-out infinite;
+    }
+    .badge-css {
+      top: 48px;
+      right: -28px;
+      animation: float3D-b 4.1s ease-in-out infinite;
+    }
+    .badge-js {
+      bottom: 52px;
+      left: -26px;
+      animation: float3D-b 3.9s ease-in-out infinite 0.5s;
+    }
+    .badge-python {
+      bottom: 24px;
+      right: -26px;
+      animation: float3D-a 4.3s ease-in-out infinite 0.8s;
+    }
+
+    @keyframes float3D-a {
+      0%, 100% {
+        transform: translateY(0px) rotateX(6deg) rotateY(-8deg);
+      }
+      50% {
+        transform: translateY(-10px) rotateX(-6deg) rotateY(8deg);
+      }
+    }
+
+    @keyframes float3D-b {
+      0%, 100% {
+        transform: translateY(0px) rotateX(-6deg) rotateY(8deg);
+      }
+      50% {
+        transform: translateY(-11px) rotateX(6deg) rotateY(-8deg);
+      }
+    }
+
+    /* SECTION 3: BIODATA */
+    section.content-section {
+      padding: 46px 5%;
+      border-top: 1px solid #e8eaf2;
+      text-align: center;
+    }
+    .section-title {
+      margin: 0 0 5px;
+      color: #20284f;
+      font-size: 29px;
+    }
+    .section-subtitle {
+      margin: 0 0 28px;
+      color: #858ba0;
+      font-size: 14px;
+    }
+    .biodata-table, .portfolio-table {
+      width: 100%;
+      border-spacing: 12px;
+      table-layout: fixed;
+    }
+    .biodata-table td {
+      padding: 20px 14px;
+      background: #f5f7fc;
+      border: 1px solid #e3e7f3;
+      border-radius: 10px;
+      color: #414760;
+      font-weight: 600;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  background-color 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .biodata-table td:hover {
+      background: #ffffff;
+      border-color: #c5cff7;
+      transform: perspective(700px) rotateX(4deg) translateY(-6px);
+      box-shadow: 0 14px 28px rgba(67, 85, 213, 0.15);
+    }
+    .biodata-table strong {
+      display: block;
+      color: #4355d5;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      margin-bottom: 5px;
+    }
+
+    /* SECTION 4: PORTOFOLIO */
+    .portfolio-table td {
+      vertical-align: top;
+      background: #fff;
+      border: 1px solid #e3e6ef;
+      border-radius: 11px;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s ease,
+                  border-color 0.35s ease;
+    }
+    .portfolio-table td:hover {
+      border-color: #c5cff7;
+      transform: perspective(800px) rotateX(3deg) translateY(-8px);
+      box-shadow: 0 16px 32px rgba(32, 40, 79, 0.16);
+    }
+    .project-image {
+      width: 100%;
+      height: 150px;
+      display: block;
+      object-fit: cover;
+      background: #e4e7f1;
+      transition: transform 0.45s ease;
+    }
+    .portfolio-table td:hover .project-image {
+      transform: scale(1.05);
+    }
+    .project-info { padding: 15px 16px 18px; }
+    .project-info h3 { margin: 0 0 5px; font-size: 16px; color: #27315f; }
+    .project-info p { margin: 0; color: #747b90; font-size: 13px; }
+
+    footer {
+      padding: 20px;
+      background: #20284f;
+      color: #dce0ff;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    /* RESPONSIF TABLET (701px - 900px) */
+    @media (max-width: 900px) {
+      .hero-copy { padding-right: 20px; }
+      .hero-visual { width: 255px; }
+      .hero-image {
+        height: auto;
+        aspect-ratio: 3 / 4;
+      }
+      .tech-badge {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+      .badge-html, .badge-js { left: -14px; }
+      .badge-css, .badge-python { right: -14px; }
+      .biodata-table, .portfolio-table { border-spacing: 8px; }
+    }
+
+    /* RESPONSIF SMARTPHONE (di bawah 700px) */
+    @media (max-width: 700px) {
+      .container {
+        width: 95%;
+        margin: 15px auto;
+        border-radius: 12px;
+      }
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+      }
+      nav td { padding: 0 16px 0 0; }
+      #header { padding: 36px 5%; }
+      .hero-table, .hero-table tbody, .hero-table tr, .hero-table td {
+        display: block;
+        width: 100%;
+      }
+      .hero-copy {
+        padding: 0 0 28px;
+        text-align: center;
+      }
+      .hero-visual {
+        width: min(240px, 75%);
+        margin: 0 auto;
+      }
+      .hero-image {
+        height: auto;
+        aspect-ratio: 3 / 4;
+      }
+      .tech-badge {
+        padding: 6px 9px;
+        font-size: 11px;
+        border-radius: 10px;
+      }
+      .tech-badge svg { width: 16px; height: 16px; }
+      .badge-html { top: 14px; left: -16px; }
+      .badge-css { top: 34px; right: -16px; }
+      .badge-js { bottom: 36px; left: -16px; }
+      .badge-python { bottom: 14px; right: -16px; }
+
+      .biodata-table, .portfolio-table { border-spacing: 0; }
+      .biodata-table td {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .portfolio-table, .portfolio-table tbody, .portfolio-table tr, .portfolio-table td {
+        display: block;
+        width: 100%;
+      }
+      .portfolio-table td { margin-bottom: 14px; }
+    }
+
+    @media (hover: none) {
+      .hero-image:hover,
+      .biodata-table td:hover,
+      .portfolio-table td:hover {
+        transform: none;
+      }
+    }
+  </style>
 </head>
 <body>
+  <div class="container">
 
     <!-- SECTION 1: MENU -->
-    <table width="100%" border="1" cellpadding="12">
+    <nav>
+      <div class="brand">MY PROFILE</div>
+      <table aria-label="Navigasi website">
         <tr>
-            <td><b>MY PROFILE</b></td>
-            <td align="right">
-                <a href="#header">Header</a> |
-                <a href="#biodata">Biodata</a> |
-                <a href="#portofolio">Portofolio</a>
-            </td>
+          <td><a href="#header">Header</a></td>
+          <td><a href="#biodata">Biodata</a></td>
+          <td><a href="#portofolio">Portofolio</a></td>
         </tr>
-    </table>
+      </table>
+    </nav>
 
-    <br>
-
-    <!-- SECTION 2: JUDUL DI KIRI DAN FOTO DI KANAN -->
-    <table width="100%" border="1" cellpadding="15">
+    <!-- SECTION 2: JUDUL DI KIRI DAN GAMBAR + OBJEK 3D DI KANAN -->
+    <header id="header">
+      <table class="hero-table">
         <tr>
-            <td width="50%" valign="middle">
-                <h1 id="header">Selamat Datang di Website Saya</h1>
-                <p>Halo! Nama saya Wahyu Sabi. Ini adalah website profil pribadi saya.</p>
-                <p>Di website ini, kamu bisa mengenal saya lebih dekat melalui biodata dan portofolio.</p>
-                <a href="#biodata">Pelajari Lebih Lanjut</a>
-            </td>
-            <td width="50%" align="center">
-                <!-- Simpan foto dengan nama profil.jpg di folder yang sama dengan index.html -->
-                <img src="Wahyu.jpeg" alt="Foto Profil Wahyu Sabi" width="400" height="300">
-            </td>
-        </tr>
-    </table>
+          <td>
+            <div class="hero-copy">
+              <div class="eyebrow">Selamat datang</div>
+              <h1>Halo, Saya Moh Wahyu Sabi</h1>
+              <p>
+                Selamat datang di website profil pribadi saya.
+                Website ini berisi informasi singkat tentang diri saya,
+                pendidikan, hobi, dan beberapa portofolio.
+              </p>
+              <a class="button" href="#biodata">Pelajari Lebih Lanjut</a>
+            </div>
+          </td>
+          <td>
+            <div class="hero-visual">
+              <!-- Lencana 3D HTML -->
+              <div class="tech-badge badge-html">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#E44D26" d="M5.9 27.6L3.7 2.8h24.6l-2.2 24.8L16 30.4z"/>
+                  <path fill="#F16529" d="M16 28.3l8.1-2.2 1.9-21.2H16z"/>
+                  <path fill="#EBEBEB" d="M16 14h-4.1l-.3-3.2H16V7.7H8.2l.8 9.4H16zm0 8.2l-3.5-.9-.2-2.5H9.2l.4 4.9 6.4 1.8z"/>
+                  <path fill="#FFF" d="M16 14v3.1h3.8l-.4 4.1-3.4.9v3.2l6.4-1.8.8-9.5zm0-6.3v3.1h7.5l.3-3.1z"/>
+                </svg>
+                <span>HTML</span>
+              </div>
 
-    <br>
+              <!-- Lencana 3D CSS -->
+              <div class="tech-badge badge-css">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#1572B6" d="M5.9 27.6L3.7 2.8h24.6l-2.2 24.8L16 30.4z"/>
+                  <path fill="#33A9DC" d="M16 28.3l8.1-2.2 1.9-21.2H16z"/>
+                  <path fill="#FFF" d="M16 13.8h4l.3-3.1H16V7.7h7.7l-.8 9.2H16z"/>
+                  <path fill="#EBEBEB" d="M16 22.1l-3.5-.9-.2-2.5H9.2l.4 4.9 6.4 1.8zm0-8.3H8.6l.3 3.1H16z"/>
+                  <path fill="#FFF" d="M19.7 16.9l-.4 4.3-3.3.9v3.2l6.3-1.8.5-6.6z"/>
+                </svg>
+                <span>CSS</span>
+              </div>
+
+              <!-- Lencana 3D JavaScript -->
+              <div class="tech-badge badge-js">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <rect width="26" height="26" x="3" y="3" rx="4" fill="#F7DF1E"/>
+                  <path fill="#1E1E1E" d="M17.3 22.3c.6 1 1.4 1.7 2.8 1.7 1.2 0 1.9-.6 1.9-1.4 0-1-.8-1.3-2.1-1.9l-.7-.3c-2.1-.9-3.4-2-3.4-4.3 0-2.1 1.6-3.8 4.2-3.8 1.8 0 3.1.6 4 2.3l-2.2 1.4c-.5-.9-1-1.2-1.8-1.2-.8 0-1.3.5-1.3 1.2 0 .9.5 1.2 1.8 1.8l.7.3c2.4 1 3.8 2.1 3.8 4.5 0 2.6-2 4-4.7 4-2.6 0-4.3-1.2-5.2-2.9zm-8.6.2c.4.8.8 1.4 1.8 1.4.9 0 1.5-.4 1.5-1.8v-9.6h2.8v9.7c0 2.9-1.7 4.3-4.2 4.3-2.3 0-3.6-1.2-4.2-2.6z"/>
+                </svg>
+                <span>JavaScript</span>
+              </div>
+
+              <!-- Lencana 3D Python -->
+              <div class="tech-badge badge-python">
+                <svg viewBox="0 0 32 32" aria-hidden="true">
+                  <path fill="#3776AB" d="M15.9 3C10.5 3 10.9 5.3 10.9 5.3v2.4h5.1v.8H8.8S5.3 8.1 5.3 13.6s3 5.3 3 5.3h1.8v-2.6s-.1-3 3-3h5.1s2.9.1 2.9-2.8V5.9S21.5 3 15.9 3zm-2.8 1.7c.5 0 .9.4.9.9s-.4.9-.9.9-.9-.4-.9-.9.4-.9.9-.9z"/>
+                  <path fill="#FFD43B" d="M16.1 29c5.4 0 5-2.3 5-2.3v-2.4H16v-.8h7.2s3.5.4 3.5-5.1-3-5.3-3-5.3h-1.8v2.6s.1 3-3 3h-5.1s-2.9-.1-2.9 2.8v4.6S10.5 29 16.1 29zm2.8-1.7c-.5 0-.9-.4-.9-.9s.4-.9.9-.9.9.4.9.9-.4.9-.9.9z"/>
+                </svg>
+                <span>Python</span>
+              </div>
+
+              <!-- Foto Profil -->
+              <img class="hero-image"
+                src="Wahyu.jpeg"
+                alt="Foto profil saya">
+            </div>
+          </td>
+        </tr>
+      </table>
+    </header>
 
     <!-- SECTION 3: BIODATA DENGAN 6 BOX -->
-    <table width="100%" border="1" cellpadding="12">
-        <tr>
-            <td colspan="3" align="center">
-                <h2 id="biodata">About Me</h2>
-                <p>Berikut adalah informasi singkat tentang diri saya.</p>
-            </td>
-        </tr>
-        <tr align="center">
-            <td width="33%">
-                <b>Nama Lengkap</b><br>
-                Moh. Wahyu Sabi
-            </td>
-            <td width="33%">
-                <b>Pendidikan</b><br>
-                MA-ALHUDA GTLO
-            </td>
-            <td width="33%">
-                <b>Pekerjaan</b><br>
-                Fresh Graduate
-            </td>
-        </tr>
-        <tr align="center">
-            <td>
-                <b>Contact</b><br>
-                082193561891
-            </td>
-            <td>
-                <b>Hobi</b><br>
-                Sports & Music
-            </td>
-            <td>
-                <b>Alamat</b><br>
-                Jakarta Timur DKI Jakarta
-            </td>
-        </tr>
-    </table>
+    <section class="content-section" id="biodata">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-subtitle">Berikut adalah informasi singkat tentang diri saya.</p>
 
-    <br>
+      <table class="biodata-table">
+        <tr>
+          <td><strong>Nama Lengkap</strong>Moh Wahyu Sabi</td>
+          <td><strong>Pendidikan</strong>MA ALHUDA GTLO</td>
+          <td><strong>Pekerjaan</strong>Fresh Graduate</td>
+        </tr>
+        <tr>
+          <td><strong>Kontak</strong>sabiwahyu@gmail.com</td>
+          <td><strong>Hobi</strong>Sport & Music</td>
+          <td><strong>Alamat</strong>Jakarta Timur, DKI Jakarta</td>
+        </tr>
+      </table>
+    </section>
 
     <!-- SECTION 4: PORTOFOLIO -->
-    <table width="100%" border="1" cellpadding="12">
+    <section class="content-section" id="portofolio">
+      <h2 class="section-title">Portofolio</h2>
+      <p class="section-subtitle">Beberapa contoh karya dan proyek saya.</p>
+
+      <table class="portfolio-table">
         <tr>
-            <td colspan="3" align="center">
-                <h2 id="portofolio">Portofolio</h2>
-                <p>Berikut adalah beberapa contoh proyek saya.</p>
-            </td>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/dfe4f5/59627e?text=Project+1"
+              alt="Gambar proyek pertama">
+            <div class="project-info">
+              <h3>Proyek 1</h3>
+              <p>Deskripsi singkat proyek pertama saya.</p>
+            </div>
+          </td>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/e8e2f5/665b86?text=Project+2"
+              alt="Gambar proyek kedua">
+            <div class="project-info">
+              <h3>Proyek 2</h3>
+              <p>Deskripsi singkat proyek kedua saya.</p>
+            </div>
+          </td>
+          <td>
+            <img class="project-image"
+              src="https://placehold.co/350x200/e1edf0/52727b?text=Project+3"
+              alt="Gambar proyek ketiga">
+            <div class="project-info">
+              <h3>Proyek 3</h3>
+              <p>Deskripsi singkat proyek ketiga saya.</p>
+            </div>
+          </td>
         </tr>
-        <tr align="center">
-            <td width="33%">
-                <img src="project1.jpg" alt="Gambar Proyek 1" width="250" height="150">
-                <h3>Proyek 1</h3>
-                <p>Belum ada proyek pertama.</p>
-            </td>
-            <td width="33%">
-                <img src="project2.jpg" alt="Gambar Proyek 2" width="250" height="150">
-                <h3>Proyek 2</h3>
-                <p>Belum ada proyek kedua.</p>
-            </td>
-            <td width="33%">
-                <img src="project3.jpg" alt="Gambar Proyek 3" width="250" height="150">
-                <h3>Proyek 3</h3>
-                <p>Belum ada proyek ketiga.</p>
-            </td>
-        </tr>
-    </table>
+      </table>
+    </section>
 
-    <br>
-
-    <p align="center">Copyright &copy; 2026 Wahyu Sabi</p>
-
+    <footer>
+      &copy; 2026 Wahyu Sabi - Website Profil Pribadi
+    </footer>
+  </div>
 </body>
 </html>
